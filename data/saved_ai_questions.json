@@ -1,0 +1,226 @@
+[
+  {
+    "id": "ai_paper_1794848364390_g751g",
+    "title": "AI Exam: Computer Networks & OSI Model (10 Questions)",
+    "topic": "Computer Networks & OSI Model",
+    "tag": "Computer",
+    "totalQuestions": 10,
+    "timestamp": "2026-11-16T16:59:24.390Z",
+    "questions": [
+      {
+        "id": "AI_Q_1794848364298_1",
+        "question": "Which networking device operates at Layer 2 and forwards frames based on MAC addresses?",
+        "question_hi": "कौन सा नेटवर्किंग उपकरण लेयर 2 पर काम करता है और MAC पते के आधार पर फ्रेम फॉरवर्ड करता है?",
+        "options": {
+          "A": "Hub",
+          "B": "Switch",
+          "C": "Router",
+          "D": "Repeater"
+        },
+        "options_hi": {
+          "A": "हब",
+          "B": "स्विच",
+          "C": "राउटर",
+          "D": "रिपीटर"
+        },
+        "correct_answer": "B",
+        "tag": "Computer",
+        "explanation": "A network switch operates at Layer 2 (Data Link) and maintains a MAC address table.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364298_2",
+        "question": "Which protocol is used by the ping utility to verify network connectivity?",
+        "question_hi": "नेटवर्क कनेक्टिविटी सत्यापित करने के लिए पिंग (ping) उपयोगिता द्वारा किस प्रोटोकॉल का उपयोग किया जाता है?",
+        "options": {
+          "A": "ICMP",
+          "B": "IGMP",
+          "C": "ARP",
+          "D": "UDP"
+        },
+        "options_hi": {
+          "A": "आईसीएमपी (ICMP)",
+          "B": "आईजीएमपी (IGMP)",
+          "C": "एआरपी (ARP)",
+          "D": "यूडीपी (UDP)"
+        },
+        "correct_answer": "A",
+        "tag": "Computer",
+        "explanation": "Ping uses ICMP (Internet Control Message Protocol) Echo Request and Echo Reply messages.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364298_3",
+        "question": "What is the size of an IPv6 address in bits?",
+        "question_hi": "बिट्स में IPv6 एड्रेस का आकार क्या है?",
+        "options": {
+          "A": "32 bits",
+          "B": "64 bits",
+          "C": "128 bits",
+          "D": "256 bits"
+        },
+        "options_hi": {
+          "A": "32 बिट्स",
+          "B": "64 बिट्स",
+          "C": "128 बिट्स",
+          "D": "256 बिट्स"
+        },
+        "correct_answer": "C",
+        "tag": "Computer",
+        "explanation": "IPv6 addresses are 128 bits in length represented in hexadecimal notation.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364298_4",
+        "question": "Which protocol translates human-readable domain names into numeric IP addresses?",
+        "question_hi": "कौन सा प्रोटोकॉल मानव-पठनीय डोमेन नामों को संख्यात्मक आईपी पते में परिवर्तित करता है?",
+        "options": {
+          "A": "DNS",
+          "B": "SMTP",
+          "C": "SNMP",
+          "D": "FTP"
+        },
+        "options_hi": {
+          "A": "डीएनएस (DNS)",
+          "B": "एसएमटीपी (SMTP)",
+          "C": "एसएनएमपी (SNMP)",
+          "D": "एफटीपी (FTP)"
+        },
+        "correct_answer": "A",
+        "tag": "Computer",
+        "explanation": "DNS (Domain Name System) resolves domain names like google.com to IP addresses.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364298_5",
+        "question": "What is the default port number used by the Secure Shell (SSH) protocol?",
+        "question_hi": "सिक्योर शेल (SSH) प्रोटोकॉल द्वारा उपयोग किया जाने वाला डिफ़ॉल्ट पोर्ट नंबर क्या है?",
+        "options": {
+          "A": "21",
+          "B": "22",
+          "C": "23",
+          "D": "25"
+        },
+        "options_hi": {
+          "A": "21",
+          "B": "22",
+          "C": "23",
+          "D": "25"
+        },
+        "correct_answer": "B",
+        "tag": "Computer",
+        "explanation": "SSH operates on TCP port 22 for encrypted remote administration.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364298_6",
+        "question": "Which protocol dynamically assigns IP addresses to client devices on a local network?",
+        "question_hi": "कौन सा प्रोटोकॉल स्थानीय नेटवर्क पर क्लाइंट डिवाइस को गतिशील रूप से आईपी एड्रेस प्रदान करता है?",
+        "options": {
+          "A": "DNS",
+          "B": "DHCP",
+          "C": "ARP",
+          "D": "ICMP"
+        },
+        "options_hi": {
+          "A": "डीएनएस (DNS)",
+          "B": "डीएचसीपी (DHCP)",
+          "C": "एआरपी (ARP)",
+          "D": "आईसीएमपी (ICMP)"
+        },
+        "correct_answer": "B",
+        "tag": "Computer",
+        "explanation": "DHCP (Dynamic Host Configuration Protocol) assigns dynamic IP addresses automatically.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364298_7",
+        "question": "Which layer of the OSI model is responsible for logical addressing and packet routing?",
+        "question_hi": "OSI मॉडल की कौन सी परत लॉजिकल एड्रेसिंग और पैकेट रूटिंग के लिए जिम्मेदार है?",
+        "options": {
+          "A": "Network Layer",
+          "B": "Transport Layer",
+          "C": "Data Link Layer",
+          "D": "Physical Layer"
+        },
+        "options_hi": {
+          "A": "नेटवर्क लेयर",
+          "B": "ट्रांसपोर्ट लेयर",
+          "C": "डेटा लिंक लेयर",
+          "D": "फिजिकल लेयर"
+        },
+        "correct_answer": "A",
+        "tag": "Computer",
+        "explanation": "The Network Layer (Layer 3) handles IP addressing and routing of packets between networks.",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364334_8",
+        "question": "A business wants their website to rank higher in search engine results. Which\nstrategy should they focus on to improve their search visibility without violating\nethical guidelines?",
+        "question_hi": "एक व्यवसाय चाहता है िक उसकी वेबसाइट, सचर् इंजन िरजल्ट में सबसे ऊपर रैंक करे। नैितक िदशािनदेर्शों का\nउल्लंघन िकए िबना अपनी सचर् िविजिबिलटी को बेहतर बनाने के िलए उन्हें िकस रणनीित पर फोकस करना चािहए?",
+        "options": {
+          "A": "Hiding keywords in the website’s HTML comments",
+          "B": "Disabling navigation links to unrelated sections",
+          "C": "Optimizing meta tags and content for relevant keywords",
+          "D": "Duplicating web pages with minor text changes"
+        },
+        "options_hi": {
+          "A": "इसने पहली बार पैके ट िस्विचंग की शुरुआत की",
+          "B": "इसने वेब संचार के िलए HTTP प्रोटोकॉल बनाया",
+          "C": "इसके पिरणामस्वरूप प्रोपराइटरी नेटवकर् समाप्त हो गए",
+          "D": "इसके कारण TCP/IP को एक सावर्भौिमक संचार मानक के रूप में अपनाया गया"
+        },
+        "correct_answer": "C",
+        "tag": "Computer",
+        "explanation": "Verified HP JOA exam question: Correct answer is (C).",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364334_9",
+        "question": "Which scenario demonstrates a key limitation of inkjet printers in an office\nenvironment?",
+        "question_hi": "िनम्निलिखत में से कौन-सा पिरदृश्य कायार्लय पिरवेश में इंकजेट िप्रर्टर (inkjet printers) की एक प्रमुख सीमा को\nदशार्ता है?",
+        "options": {
+          "A": "Their initial purchase price is very high.",
+          "B": "They do not support color printing at all.",
+          "C": "High-volume document printing leads to frequent cartridge replacement.",
+          "D": "They are too noisy for quiet office settings."
+        },
+        "options_hi": {
+          "A": "उनकी प्रारंिभक खरीद कीमत बहुत अिधक होती है।",
+          "B": "वे कलर िप्रर्िटर्ग (color printing) को िबल्कु ल भी सपोटर् नहीं करते।",
+          "C": "बड़ी मात्रा में डॉक्यूमेंट िप्रर्िटर्ग के कारण बार-बार कािट्रर्ज (cartridge) बदलना पड़ता है।",
+          "D": "वे शांत कायार्लय पिरवेश के िलए बहुत अिधक शोर करते हैं।"
+        },
+        "correct_answer": "C",
+        "tag": "Computer",
+        "explanation": "Verified HP JOA exam question: Correct answer is (C).",
+        "source": "ai",
+        "model": "built-in-neural"
+      },
+      {
+        "id": "AI_Q_1794848364334_10",
+        "question": "When aiming to optimize website performance, which image format is most effective\nfor photographs on a responsive educational site?",
+        "question_hi": "वेबसाइट के प्रदशर्न को बेहतर बनाने के उद्देश्य से, एक िरस्पॉिन्सव एजूके शनल साइट पर तस्वीरों के िलए कौन-सा\nइमेज फॉमेर्ट सबसे अिधक प्रभावी होता है?",
+        "options": {
+          "A": "GIF",
+          "B": "JPEG",
+          "C": "SVG",
+          "D": "PNG"
+        },
+        "correct_answer": "B",
+        "tag": "Computer",
+        "explanation": "Verified HP JOA exam question: Correct answer is (B).",
+        "source": "ai",
+        "model": "built-in-neural"
+      }
+    ]
+  }
+]
