@@ -229,6 +229,7 @@ export default function ExamApp() {
   const [secondsLeft, setSecondsLeft] = useState(5400); // 90 minutes default for Exam (90 * 60 = 5400)
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [showMobilePalette, setShowMobilePalette] = useState(false);
   const [reviewFilter, setReviewFilter] = useState('all'); // 'all' | 'wrong' | 'correct' | 'unattempted'
   const [reviewList, setReviewList] = useState([]);
   const [finalScore, setFinalScore] = useState({ net: '0.00', correct: 0, wrong: 0, unattempted: 0, acc: 0 });
@@ -841,6 +842,7 @@ export default function ExamApp() {
     setUserAnswers({});
     setCheckedPractice({});
     setVisited(new Set([0]));
+    setShowMobilePalette(false);
     setSecondsLeft(5400); // 90 minutes = 5400 seconds strictly for Full Mock Exam
     setScreen('exam');
 
@@ -1058,6 +1060,7 @@ export default function ExamApp() {
 
   const goToQuestion = useCallback((idx) => {
     setCurrentIndex(idx);
+    setShowMobilePalette(false);
     setVisited((prev) => {
       if (prev.has(idx)) return prev;
       const next = new Set(prev);
@@ -1317,18 +1320,9 @@ export default function ExamApp() {
 
       {/* SCREEN 1: Mode Selection Dashboard */}
       {currentView === 'user' && screen === 'mode' && (
-        <main style={{ maxWidth: '1120px', margin: '2rem auto', padding: '0 1.5rem', width: '100%' }}>
+        <main className="dashboard-container">
           {/* Hero Banner */}
-          <div
-            style={{
-              background: '#fff',
-              border: '1px solid var(--border)',
-              borderRadius: '12px',
-              padding: '2rem',
-              marginBottom: '2rem',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-            }}
-          >
+          <div className="dashboard-hero">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <h1 style={{ fontSize: '1.75rem', marginBottom: '0.5rem', color: '#0f172a' }}>
@@ -1342,16 +1336,7 @@ export default function ExamApp() {
             </div>
 
             {/* Mode Switcher Tabs */}
-            <div
-              style={{
-                display: 'flex',
-                gap: '0.75rem',
-                marginTop: '1.5rem',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid var(--border)',
-                flexWrap: 'wrap',
-              }}
-            >
+            <div className="mode-switcher-tabs">
               <button
                 className={`btn ${activeTab === 'exam' ? 'btn-primary' : 'btn-outline'}`}
                 style={{
@@ -1490,13 +1475,7 @@ export default function ExamApp() {
                 </div>
               </div>
 
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))',
-                  gap: '1.25rem',
-                }}
-              >
+              <div className="modes-grid">
                 {/* 1. Full Mixed Exam */}
                 <div className="mode-card featured" onClick={() => openExamOverview('full_mixed', false)}>
                   <div>
@@ -1778,13 +1757,7 @@ export default function ExamApp() {
                 </div>
               </div>
 
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))',
-                  gap: '1.25rem',
-                }}
-              >
+              <div className="modes-grid">
                 <div className="mode-card featured" onClick={() => openExamOverview('full_mixed', true)}>
                   <div>
                     <div className="mode-card-header">
@@ -2686,7 +2659,7 @@ export default function ExamApp() {
             <div className="question-content">
               {/* Question Meta Bar */}
               <div className="question-meta-bar">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                   <span className="q-number-title">
                     Question {currentIndex + 1} of {currentQuestions.length}
                   </span>
@@ -2716,20 +2689,32 @@ export default function ExamApp() {
                   )}
                 </div>
 
-                {/* Hindi / English Toggle Switch (Only one active, NEVER show both simultaneously) */}
-                <div className="lang-switch-group">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  {/* Mobile & Tablet Question Palette Toggle */}
                   <button
-                    className={`lang-switch-btn ${lang === 'en' ? 'active' : ''}`}
-                    onClick={() => setLang('en')}
+                    type="button"
+                    className="mobile-palette-toggle-btn"
+                    onClick={() => setShowMobilePalette((prev) => !prev)}
+                    title="Toggle Question Palette"
                   >
-                    English
+                    📋 Palette ({currentIndex + 1}/{currentQuestions.length})
                   </button>
-                  <button
-                    className={`lang-switch-btn ${lang === 'hi' ? 'active' : ''}`}
-                    onClick={() => setLang('hi')}
-                  >
-                    हिन्दी
-                  </button>
+
+                  {/* Hindi / English Toggle Switch (Only one active, NEVER show both simultaneously) */}
+                  <div className="lang-switch-group">
+                    <button
+                      className={`lang-switch-btn ${lang === 'en' ? 'active' : ''}`}
+                      onClick={() => setLang('en')}
+                    >
+                      English
+                    </button>
+                    <button
+                      className={`lang-switch-btn ${lang === 'hi' ? 'active' : ''}`}
+                      onClick={() => setLang('hi')}
+                    >
+                      हिन्दी
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -2827,11 +2812,13 @@ export default function ExamApp() {
             <div className="action-bar">
               <div className="left-actions">
                 <button className="btn btn-clear" onClick={clearCurrentResponse}>
-                  Clear Response
+                  <span className="btn-text-full">Clear Response</span>
+                  <span className="btn-text-short">Clear</span>
                 </button>
                 {!isPracticeMode && (
                   <button className="btn btn-review" onClick={markForReviewAndNext}>
-                    Mark for Review & Next
+                    <span className="btn-text-full">Mark for Review & Next</span>
+                    <span className="btn-text-short">Review</span>
                   </button>
                 )}
               </div>
@@ -2843,34 +2830,56 @@ export default function ExamApp() {
                   onClick={prevQuestion}
                   disabled={currentIndex === 0}
                 >
-                  Previous
+                  <span className="btn-text-full">← Previous</span>
+                  <span className="btn-text-short">← Prev</span>
                 </button>
                 {currentIndex === currentQuestions.length - 1 ? (
                   <button
                     className="btn btn-success"
                     style={{
                       fontWeight: 700,
-                      padding: '0.45rem 1.35rem',
                       background: '#16a34a',
                       borderColor: '#16a34a',
                       color: '#fff',
                     }}
                     onClick={() => (!isPracticeMode ? setShowSubmitModal(true) : finishExam())}
                   >
-                    ✓ Submit Test ({currentIndex + 1}/{currentQuestions.length})
+                    <span className="btn-text-full">✓ Submit Test ({currentIndex + 1}/{currentQuestions.length})</span>
+                    <span className="btn-text-short">✓ Submit</span>
                   </button>
                 ) : (
                   <button className="btn btn-primary" onClick={saveAndNext}>
-                    Save & Next
+                    <span className="btn-text-full">Save & Next →</span>
+                    <span className="btn-text-short">Next →</span>
                   </button>
                 )}
               </div>
             </div>
           </div>
 
+          {/* Backdrop for Mobile / Tablet Palette Drawer */}
+          {showMobilePalette && (
+            <div
+              className="mobile-palette-backdrop"
+              onClick={() => setShowMobilePalette(false)}
+            />
+          )}
+
           {/* Scrolling Sidebar with Question Numbers: ONLY THIS SCROLLS */}
-          <aside className="palette-panel">
+          <aside className={`palette-panel ${showMobilePalette ? 'mobile-open' : ''}`}>
             <div className="palette-header">
+              <div className="palette-mobile-header">
+                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#1e293b' }}>
+                  Question Palette ({currentQuestions.length})
+                </span>
+                <button
+                  type="button"
+                  className="mobile-palette-close-btn"
+                  onClick={() => setShowMobilePalette(false)}
+                >
+                  ✕ Close
+                </button>
+              </div>
               <div className="palette-legend">
                 <div className="legend-item">
                   <div className="legend-box answered"></div> Answered ({countAnswered})

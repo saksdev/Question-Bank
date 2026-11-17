@@ -1118,26 +1118,7 @@ button.btn {
   border-radius: 4px;
 }
 
-@media (max-width: 768px) {
-  .brand-title {
-    max-width: 180px;
-    font-size: 0.95rem;
-  }
 
-  .exam-container {
-    flex-direction: column;
-    height: auto;
-    max-height: none;
-    overflow-y: auto;
-  }
-
-  .palette-panel {
-    width: 100%;
-    height: 280px;
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
-}
 
 /* Question Source Badges */
 .source-badge {
@@ -1363,5 +1344,445 @@ button.btn {
 }
 .admin-action-btn.delete:hover {
   background: #fee2e2;
+}
+
+/* ========================================================
+   RESPONSIVE LAYOUT ENGINE (IPAD, PHONE, DESKTOP)
+   ======================================================== */
+
+/* Base Responsive Containers */
+.dashboard-container {
+  max-width: 1120px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+  width: 100%;
+}
+
+.dashboard-hero {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.mode-switcher-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Action Bar Responsive Button Text */
+.btn-text-short {
+  display: none;
+}
+.btn-text-full {
+  display: inline;
+}
+
+/* Mobile & Tablet Palette Controls */
+.mobile-palette-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  border-radius: 6px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mobile-palette-toggle-btn:hover {
+  background: #dbeafe;
+}
+
+.mobile-palette-close-btn {
+  display: none;
+  padding: 0.25rem 0.65rem;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.palette-mobile-header {
+  display: none;
+}
+
+.mobile-palette-backdrop {
+  display: none;
+}
+
+/* ========================================================
+   TABLET / IPAD RESPONSIVE STYLES (768px to 1024px)
+   ======================================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .exam-header {
+    padding: 0.6rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .brand-title {
+    max-width: 260px;
+    font-size: 0.95rem;
+  }
+
+  .palette-panel {
+    width: 250px;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+  }
+
+  .question-content {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .action-bar {
+    padding: 0.5rem 1.25rem;
+  }
+
+  .modes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .instructions-container {
+    padding: 0 1rem;
+  }
+
+  .admin-container {
+    padding: 0 1rem;
+  }
+}
+
+/* ========================================================
+   PHONE / MOBILE RESPONSIVE STYLES (<= 768px)
+   ======================================================== */
+@media (max-width: 768px) {
+  /* Header Mobile */
+  .exam-header {
+    padding: 0.5rem 0.75rem;
+    gap: 0.4rem;
+    min-height: 50px;
+  }
+
+  .brand {
+    gap: 0.4rem;
+  }
+
+  .brand-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.35rem;
+  }
+
+  .brand-title {
+    max-width: 130px;
+    font-size: 0.85rem;
+  }
+
+  .view-switcher {
+    padding: 1px;
+    gap: 1px;
+  }
+
+  .view-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .timer-badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    gap: 0.35rem;
+  }
+
+  .exam-header .btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  /* Dashboard Mobile */
+  .dashboard-container {
+    padding: 0 0.75rem;
+    margin: 1rem auto;
+  }
+
+  .dashboard-hero {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 1.25rem !important;
+  }
+
+  .mode-switcher-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+
+  .mode-switcher-tabs .btn {
+    flex-shrink: 0;
+    font-size: 0.85rem !important;
+    padding: 0.5rem 0.85rem !important;
+  }
+
+  .modes-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .mode-card {
+    padding: 1rem;
+  }
+
+  .mode-title {
+    font-size: 1rem;
+  }
+
+  /* Exam Screen Mobile */
+  .exam-container {
+    flex-direction: column;
+    height: calc(100vh - 50px);
+    max-height: calc(100vh - 50px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-panel {
+    flex: 1;
+    height: 100%;
+    overflow: hidden !important;
+    border-right: none;
+  }
+
+  .section-nav {
+    padding: 0.25rem 0.75rem;
+    gap: 0.3rem;
+  }
+
+  .sec-tab {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+  }
+
+  .question-content {
+    padding: 0.5rem 0.75rem;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .question-meta-bar {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .q-number-title {
+    font-size: 0.95rem;
+  }
+
+  .mobile-palette-toggle-btn {
+    display: inline-flex;
+  }
+
+  .stem-text {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .stem-text.hindi {
+    font-size: 1rem;
+  }
+
+  .options-list {
+    gap: 0.4rem;
+  }
+
+  .opt-card {
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+    gap: 0.5rem;
+  }
+
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+  }
+
+  .opt-text {
+    font-size: 0.875rem;
+  }
+
+  .opt-text.hindi {
+    font-size: 0.9rem;
+  }
+
+  /* Action Bar Mobile */
+  .action-bar {
+    padding: 0.45rem 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .left-actions,
+  .right-actions {
+    gap: 0.35rem;
+  }
+
+  .action-bar .btn {
+    padding: 0.4rem 0.65rem !important;
+    font-size: 0.775rem !important;
+  }
+
+  .btn-text-full {
+    display: none !important;
+  }
+
+  .btn-text-short {
+    display: inline !important;
+  }
+
+  /* Slide-in Mobile Palette Drawer */
+  .mobile-palette-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 99;
+  }
+
+  .palette-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+    z-index: 100;
+    background: #ffffff;
+    border-left: 2px solid #cbd5e1;
+    box-shadow: -4px 0 25px rgba(0, 0, 0, 0.25);
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .palette-panel.mobile-open {
+    transform: translateX(0);
+  }
+
+  .palette-mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+  }
+
+  .mobile-palette-close-btn {
+    display: inline-flex;
+  }
+
+  /* Instructions Screen Mobile */
+  .instructions-container {
+    padding: 0 0.75rem;
+    margin: 1rem auto;
+  }
+
+  .instructions-card {
+    padding: 1.25rem;
+    border-radius: 10px;
+  }
+
+  .instructions-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .instruction-stat-box {
+    padding: 0.75rem;
+  }
+
+  .instruction-stat-box .stat-val {
+    font-size: 1.25rem;
+  }
+
+  /* Scorecard Screen Mobile */
+  .score-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .stat-card {
+    padding: 0.85rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  /* Admin Mobile */
+  .admin-container {
+    padding: 0 0.75rem;
+    margin: 1rem auto;
+  }
+
+  .admin-header-card {
+    padding: 1rem;
+  }
+
+  .admin-nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ========================================================
+   EXTRA SMALL PHONE (<= 400px)
+   ======================================================== */
+@media (max-width: 400px) {
+  .brand-title {
+    max-width: 100px;
+    font-size: 0.8rem;
+  }
+
+  .action-bar .btn {
+    padding: 0.35rem 0.5rem !important;
+    font-size: 0.725rem !important;
+  }
+
+  .opt-card {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .opt-text {
+    font-size: 0.825rem;
+  }
 }
 

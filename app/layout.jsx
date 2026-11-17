@@ -5,6 +5,12 @@ export const metadata = {
   description: 'Practice with official authentic HP JOA (IT) exam questions with bilingual toggle and subject-specific tests.',
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
